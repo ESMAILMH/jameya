@@ -1,0 +1,5 @@
+# ملفات خاصة — المفتاح الخاص لا يُرفع أبدًا
+license-generator.html
+keys.json
+*.private.*
+.DS_Store
