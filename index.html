@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f6e56">
 <title>جمعيتي</title>
+<meta name="description" content="دفتر الجمعية في موبايلك: منو دوره يقبض، منو دفع، ومنو تأخر. بلا ورق وبلا نت.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جمعيتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,6 +59,10 @@ label{display:block;font-weight:600;margin-bottom:16px}label>span{display:block;
 .bar nav .btn{border-color:transparent;background:transparent;font-weight:600}.bar nav .btn.on{background:var(--g2);color:var(--g)}
 .demo{background:var(--amb2);color:#6e4a0e;padding:6px max(5vw,16px);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .tabbar{display:none}
+.inst{display:none!important}body.can-install .inst{display:inline-flex!important}
+.bar .inst{margin-inline-start:auto;border-color:var(--g);color:var(--g);background:var(--g2)}
+.hero .inst{margin-inline-start:10px;background:transparent;border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}
+.ios-steps{padding-inline-start:22px;margin:10px 0 16px;display:grid;gap:8px}
 /* gate */
 .hero{background:radial-gradient(120% 90% at 85% 10%,#1a8a6c 0%,#0f6e56 45%,#0a5442 100%);color:#fff;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -10% -55% auto;width:520px;height:520px;border-radius:50%;border:60px solid rgba(255,255,255,.05);pointer-events:none}
@@ -268,6 +280,7 @@ function ring(names, cur, opts = {}) {
 /* ===== أيقونات ===== */
 const I = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
+  dl: I('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'),
   check: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.5),
   list: I('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2" fill="currentColor"/><circle cx="19" cy="15" r="2" fill="currentColor"/><circle cx="5" cy="15" r="2" fill="currentColor"/>'),
   save: I('<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>'),
@@ -304,7 +317,7 @@ function gate() {
     <h1>جمعيتي</h1>
     <p class="lead">دفتر الجمعية في موبايلك: منو دوره يقبض، منو دفع، ومنو تأخر. بلا ورق وبلا نت.</p>
     <ul class="feats">${['جدول القبض بالتواريخ، والقرعة بضغطة','تعرف منو دفع وتبعتله تذكير على الواتساب','صورة الجدول جاهزة لقروب الجمعية','بياناتك في موبايلك بس، ما عندناش سيرفر'].map(t => `<li>${ICON.check}${t}</li>`).join('')}</ul>
-    <span class="price"><b>${esc(CONFIG.price)}</b> مرة وحدة وللأبد</span>
+    <span class="price"><b>${esc(CONFIG.price)}</b> مرة وحدة وللأبد</span><button class="btn inst" data-act="install">${ICON.dl}ثبّت التطبيق</button>
   </div><div class="hero-pic">${ring(sample, 3, {dark: true, pot: '4,000 د.ل'})}</div></div></section>
   <section class="band buy"><div class="card">
     <h2>فعّل التطبيق في 3 خطوات</h2>
@@ -327,6 +340,7 @@ function reqLink(raw) { const p = normPhone(raw); return `https://wa.me/${CONFIG
 function shell(inner) {
   const v = view.name;
   app.innerHTML = `<header class="top"><div class="bar"><span class="brand">${LOGO}جمعيتي</span>
+    <button class="btn sm inst" data-act="install">${ICON.dl}ثبّت التطبيق</button>
     <nav><button class="btn sm ${v === 'list' || v === 'detail' || v === 'form' ? 'on' : ''}" data-act="nav" data-v="list">${ICON.list}الجمعيات</button><button class="btn sm ${v === 'backup' ? 'on' : ''}" data-act="nav" data-v="backup">${ICON.save}النسخة الاحتياطية</button></nav></div>
     ${demo ? `<div class="demo">هضا عرض تجريبي بأسامي للمثال، وما تقدرش تعدّل فيه. <button class="btn sm primary" data-act="exitdemo">فعّل التطبيق</button></div>` : ''}</header><main class="has-tabbar">${inner}</main>
     <nav class="tabbar" aria-label="التنقل"><button class="${v !== 'backup' ? 'on' : ''}" data-act="nav" data-v="list">${ICON.list}الجمعيات</button><button class="${v === 'backup' ? 'on' : ''}" data-act="nav" data-v="backup">${ICON.save}النسخة الاحتياطية</button></nav>`;
@@ -486,6 +500,7 @@ document.addEventListener('click', async e => {
   switch (a) {
     case 'close': closeModal(); break;
     case 'yes': { const f = onYes; closeModal(); f && f(); break; }
+    case 'install': installApp(); break;
     case 'demo': demo = true; view = {name: 'detail', id: 'demo', tab: 'round'}; render(); break;
     case 'exitdemo': demo = false; view = {name: 'list'}; render(); break;
     case 'activate': {
@@ -538,6 +553,20 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { if (view.name === 'form' && e.target.dataset.f) view.draft[e.target.dataset.f] = e.target.value; });
 document.addEventListener('submit', e => { if (e.target.id === 'jform') { e.preventDefault(); submitForm(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ===== التثبيت والعمل بلا نت (PWA) ===== */
+let installEvt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const canInstall = v => document.body.classList.toggle('can-install', v && !standalone());
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; canInstall(true); });
+addEventListener('appinstalled', () => { installEvt = null; canInstall(false); toast('تثبّت التطبيق، تلقاه في الشاشة الرئيسية'); });
+if (isIOS() && location.protocol.startsWith('http')) canInstall(true);
+async function installApp() {
+  if (installEvt) { const e = installEvt; installEvt = null; e.prompt(); try { const r = await e.userChoice; if (r.outcome === 'accepted') canInstall(false); } catch (_) {} return; }
+  modal(`<h3>ثبّت جمعيتي على موبايلك</h3><ol class="ios-steps"><li>اضغط زر المشاركة <b>⎋</b> اللي تحت في سفاري</li><li>اختار <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen)</li><li>اضغط <b>إضافة</b>، وتوّا يطلعلك التطبيق زي أي تطبيق، ويخدم بلا نت</li></ol><div class="tools"><button class="btn primary" data-act="close">فهمت</button></div>`);
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 /* ===== التشغيل ===== */
 (async () => {
