@@ -1,6 +1,6 @@
 /* جمعيتي — service worker: يخزّن الصفحة والخط باش التطبيق يخدم بلا نت نهائيًا.
    بدّل VERSION كل ما تعدّل في الملفات باش الموبايلات تاخذ النسخة الجديدة. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const APP = 'jamiyati-app-' + VERSION;
 const FONT = 'jamiyati-font-v1';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap';

@@ -1,0 +1,33 @@
+{
+  "name": "jamiyati-icons",
+  "preset": "soft",
+  "grid": 24,
+  "strokeWidth": 2,
+  "strokeLinecap": "round",
+  "strokeLinejoin": "round",
+  "cornerRadius": 4,
+  "padding": 2.5,
+  "opticalBalance": true,
+  "iconCount": 18,
+  "icons": [
+    "jamiyas",
+    "backup",
+    "install",
+    "check",
+    "plus",
+    "back",
+    "edit",
+    "trash",
+    "image",
+    "copy",
+    "dice",
+    "whatsapp",
+    "lock",
+    "offline",
+    "coins",
+    "calendar",
+    "members",
+    "remind"
+  ],
+  "generated": "2026-11-30"
+}
