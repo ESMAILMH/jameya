@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .btn.primary:hover{background:var(--g-d)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--g)}
 .btn.danger{color:var(--c);border-color:#f4cfc5;background:#fff}
-.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px;border-radius:12px}
 .btn.block{width:100%}
 .btn svg{width:18px;height:18px;flex:none}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.jcard:focus-visible{outline:3px solid #8fd0b9;outline-offset:2px}
@@ -103,7 +103,7 @@ label{display:block;font-weight:600;margin-bottom:16px}label>span{display:block;
 .chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
 .chip.paid{background:var(--g2);color:var(--g)}.chip.late{background:var(--amb2);color:var(--amber)}
 .chip.overdue{background:var(--c2);color:var(--c)}.chip.pending{background:var(--soft);color:var(--mute)}
-.empty{text-align:center;padding:48px 16px}.empty svg{width:170px;margin-bottom:14px}.empty p{max-width:34ch;margin:8px auto 20px}
+.empty{text-align:center;padding:48px 16px}.empty>svg{width:170px;margin-bottom:14px}.empty p{max-width:34ch;margin:8px auto 20px}
 .fab{display:none}
 /* detail */
 .dhead{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
@@ -119,9 +119,37 @@ label{display:block;font-weight:600;margin-bottom:16px}label>span{display:block;
 .tabs button.on{background:#fff;color:var(--g);box-shadow:0 1px 4px rgba(19,36,29,.12)}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .rnav .mid{text-align:center}.rnav .mid b{font-size:18px}
-.rinfo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.rinfo .chip{font-size:14px;padding:4px 12px}
-.plist{display:grid;gap:10px}
+.collect{display:grid;gap:10px;margin-bottom:18px;padding:16px 18px}
+.collect .got{font-size:28px;font-weight:800;color:var(--g);line-height:1.15;display:block}
+.collect .of{text-align:end;line-height:1.5}
+.collect .meter{height:10px}
+.collect .rcv{display:flex;align-items:center;gap:8px;font-size:15px;padding-top:10px;border-top:1px dashed var(--line)}
+.collect .rcv .av{width:30px;height:30px;font-size:14px;background:var(--c);color:#fff}
+.ghead{display:flex;align-items:center;gap:8px;font-size:16px;margin:18px 0 10px;color:var(--mute)}
+.ghead .cnt{min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:inline-grid;place-items:center;font-size:13px;background:var(--soft);color:var(--ink)}
+.ghead.due .cnt{background:var(--c2);color:var(--c)}.ghead.ok .cnt{background:var(--g2);color:var(--g)}
+.alldone{display:flex;align-items:center;gap:10px;justify-content:center;padding:16px;border-radius:16px;background:var(--g2);color:var(--g);font-weight:800;margin-top:6px}.alldone svg{width:22px;height:22px}
+.btn.icon{width:44px;padding:0}
+.btn.wa{color:#128c4f;border-color:#bfe5cf}
+.prow .pinfo{display:grid;gap:2px}.prow .pinfo .small{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prow.isp{background:#fbfdfc;box-shadow:none}
+.tl{list-style:none;margin:0;padding:6px 0;position:relative}
+.tl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;position:relative}
+.tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:23px;top:48px;bottom:-12px;width:2px;background:var(--line)}
+.tl li.done:not(:last-child)::after{background:#9fd3c1}
+.tl .tn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;border:2px solid var(--line);color:var(--mute);position:relative;z-index:1}
+.tl .tn svg{width:20px;height:20px}
+.tl li.done .tn{background:var(--g);border-color:var(--g);color:#fff}
+.tl li.cur .tn{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 5px var(--c2)}
+.tl li.cur{background:#fff8f5;border-radius:14px}
+.tl .tr{display:grid;justify-items:end;gap:2px}
+.mlist{display:grid}.mlist>div{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.mlist>div:last-child{border-bottom:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.filepick{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:#fbfcfb;cursor:pointer;font-weight:600}
+.filepick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0}
+.filepick .btn{pointer-events:none}
+.filepick:focus-within{border-color:var(--g)}
+.plist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
 .prow{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
 .prow.recv{border-color:#f3b8a9;background:#fffaf8}
 .prow.isp .av{background:var(--g);color:#fff}
@@ -166,7 +194,11 @@ th{font-size:14px;color:var(--mute);font-weight:700}tr.cur td{background:#fff6f3
  .modal{align-items:flex-end;padding:0}.modal .card{border-radius:24px 24px 0 0;max-height:88vh;animation:up .25s}
  .two{grid-template-columns:minmax(0,1fr)}
  .mrow{grid-template-columns:34px minmax(0,1fr) auto}.mrow [data-k=name]{grid-column:2/4}.mrow .ph{grid-column:2;grid-row:2}.mrow .ord{grid-column:3;grid-row:2}
- .prow{grid-template-columns:42px minmax(0,1fr)}.prow .acts{grid-column:1/-1;justify-content:stretch}.prow .acts .btn{flex:1}
+ .prow{padding:10px 12px;gap:10px}.prow .acts .btn.primary{padding:0 12px}
+ .dhead{flex-wrap:nowrap}.dhead h1{font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dhead .lbl{display:none}.dhead .btn.sm{width:44px;padding:0}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr)}
+ .collect .got{font-size:24px}
+ .fact.big{display:none}.sum svg{max-width:210px}
  .facts{gap:10px}.fact b{font-size:18px}.fact.big b{font-size:24px}
  table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}}
 </style>
@@ -425,27 +457,32 @@ function detailView() {
     <div class="fact"><span>النوع</span><b>${j.freq === 'weekly' ? 'كل أسبوع' : 'كل شهر'}</b></div></div>`;
   let body = '';
   if (tab === 'round') {
-    const recv = j.members[r];
+    const recv = j.members[r], pc = paidCount(j, r), paidMap = j.payments[r] || {};
+    const prow = (m, i) => { const s = status(j, r, m.id), p = paidMap[m.id];
+      return `<div class="prow ${i === r ? 'recv' : ''} ${p ? 'isp' : ''}"><span class="av">${p ? ICON.check : esc(m.name.charAt(0))}</span>
+        <div class="pinfo"><b>${esc(m.name)}${i === r ? ' <span class="chip overdue">يقبض</span>' : ''}</b><div class="small"><span class="chip ${s}">${ST[s]}</span>${p ? `<span class="muted num">${fmt(parse(p))}</span>` : ''}</div></div>
+        <div class="acts">${p ? `<button class="btn sm ghost" data-act="unpay" data-m="${esc(m.id)}">ألغي</button>` : `${m.phone ? `<a class="btn sm icon wa" data-act="remind" aria-label="فكّر ${esc(m.name)} على الواتساب" title="فكّره على الواتساب" href="${esc(wa(m.phone, `السلام عليكم يا ${m.name}، بس نفكّرك بقسط "${j.name}" متاع جولة ${fmt(dueDate(j, r))}، وقيمته ${money(j.amount)}. الله يبارك فيك.` + SIGN))}" target="_blank" rel="noopener">${ICON.wa}</a>` : ''}<button class="btn sm primary" data-act="pay" data-m="${esc(m.id)}">${ICON.check}سجّل الدفع</button>`}</div></div>`; };
+    const all = j.members.map((m, i) => [m, i]), unpaid = all.filter(([m]) => !paidMap[m.id]), paid = all.filter(([m]) => paidMap[m.id]);
     body = `<div class="rnav"><button class="btn sm" data-act="rprev" ${r > 0 ? '' : 'disabled'}>→ اللي قبلها</button>
       <div class="mid"><b>الجولة ${r + 1} من ${n}</b><div class="small muted num">${fmt(dueDate(j, r))}${r === j.current ? ' · الحالية' : r < j.current ? ' · خالصة' : ' · جاية'}</div></div>
       <button class="btn sm" data-act="rnext" ${r < n - 1 ? '' : 'disabled'}>اللي بعدها ←</button></div>
-      <div class="rinfo"><span class="chip overdue">يقبض: ${esc(recv.name)}</span><span class="chip paid num">دفعوا ${paidCount(j, r)} من ${n}</span><span class="chip pending num">اللي تلمّ ${money(paidCount(j, r) * j.amount)}</span></div>
-      <div class="plist">${j.members.map((m, i) => { const s = status(j, r, m.id), p = (j.payments[r] || {})[m.id];
-        return `<div class="prow ${i === r ? 'recv' : ''} ${p ? 'isp' : ''}"><span class="av">${p ? ICON.check : esc(m.name.charAt(0))}</span>
-        <div><b>${esc(m.name)}</b>${i === r ? ' <span class="chip overdue">يقبض</span>' : ''}<div><span class="chip ${s}">${ST[s]}</span>${p ? ` <span class="small muted num">${fmt(parse(p))}</span>` : ''}</div></div>
-        <div class="acts">${p ? `<button class="btn sm" data-act="unpay" data-m="${esc(m.id)}">ألغي</button>` : `<button class="btn sm primary" data-act="pay" data-m="${esc(m.id)}">${ICON.check}سجّل الدفع</button>${m.phone ? `<a class="btn sm" data-act="remind" href="${esc(wa(m.phone, `السلام عليكم يا ${m.name}، بس نفكّرك بقسط "${j.name}" متاع جولة ${fmt(dueDate(j, r))}، وقيمته ${money(j.amount)}. الله يبارك فيك.` + SIGN))}" target="_blank" rel="noopener">${ICON.wa}فكّره على الواتساب</a>` : ''}`}</div></div>`; }).join('')}</div>
+      <div class="card collect"><div class="row"><div><span class="small muted">تلمّ لتوّا</span><b class="got num">${money(pc * j.amount)}</b></div><div class="of small muted num">من ${money(pot(j))}<br>دفعوا <b style="color:var(--ink)">${pc} من ${n}</b></div></div>
+        <div class="meter" aria-label="اللي دفعوا"><i style="width:${(pc / n * 100).toFixed(0)}%"></i></div>
+        <div class="rcv"><span class="av">${esc(recv.name.charAt(0))}</span><span>يقبض في الجولة هذي: <b>${esc(recv.name)}</b></span></div></div>
+      ${unpaid.length ? `<h3 class="ghead due">مازالوا ما دفعوش <span class="cnt num">${unpaid.length}</span></h3><div class="plist">${unpaid.map(([m, i]) => prow(m, i)).join('')}</div>` : `<div class="alldone">${ICON.check}الكل دفعوا في الجولة هذي</div>`}
+      ${paid.length ? `<h3 class="ghead ok">دفعوا <span class="cnt num">${paid.length}</span></h3><div class="plist">${paid.map(([m, i]) => prow(m, i)).join('')}</div>` : ''}
       ${r === j.current && !done ? `<div class="sticky"><button class="btn primary" data-act="advance">${j.current < n - 1 ? 'سلّمنا القبض، نمشوا للجولة اللي بعدها' : 'سلّمنا القبض، سكّر الجمعية'}</button></div>` : ''}`;
   } else if (tab === 'schedule') {
-    body = `<div class="card tablecard"><table class="stack"><thead><tr><th>الجولة</th><th>التاريخ</th><th>يقبض</th><th>دفعوا</th><th>الحالة</th></tr></thead><tbody>
-      ${j.members.map((m, i) => `<tr class="${i === j.current ? 'cur' : ''}"><td class="num">${i + 1}</td><td class="num">${fmt(dueDate(j, i))}</td><td><b>${esc(m.name)}</b></td><td class="num">${paidCount(j, i)}/${n}</td><td>${i < j.current ? '<span class="chip paid">قبض</span>' : i === j.current ? '<span class="chip overdue">الحالية</span>' : '<span class="chip pending">جاية</span>'}</td></tr>`).join('')}</tbody></table></div>
+    body = `<div class="card tablecard"><ol class="tl">${j.members.map((m, i) => { const st = i < j.current ? 'done' : i === j.current ? 'cur' : '';
+      return `<li class="${st}"><span class="tn num">${st === 'done' ? ICON.check : i + 1}</span><div><b>${esc(m.name)}</b><div class="small muted num">${fmt(dueDate(j, i))}</div></div><div class="tr">${st === 'done' ? '<span class="chip paid">قبض</span>' : st === 'cur' ? '<span class="chip overdue">دوره توّا</span>' : '<span class="chip pending">جاية</span>'}<span class="small muted num">دفعوا ${paidCount(j, i)}/${n}</span></div></li>`; }).join('')}</ol></div>
       <div class="tools"><a class="btn primary" data-act="sendgroup" href="${esc(wa('', scheduleText(j)))}" target="_blank" rel="noopener">${ICON.wa}ابعت الجدول للقروب</a><button class="btn" data-act="copysched">${ICON.copy}انسخ الجدول نص</button><button class="btn" data-act="img">${ICON.img}صورة الجدول</button></div>`;
   } else {
-    body = `<div class="card tablecard"><table class="stack"><thead><tr><th>العضو</th><th>الموبايل</th><th>دوره</th><th>مرات التأخير</th></tr></thead><tbody>
-      ${j.members.map((m, i) => { const lc = lateCount(j, m.id); return `<tr><td><b>${esc(m.name)}</b></td><td class="num">${m.phone ? '0' + esc(m.phone) : '—'}</td><td class="num">${i + 1} · ${fmt(dueDate(j, i))}</td><td>${lc ? `<span class="chip ${lc > 1 ? 'overdue' : 'late'}">${lc}</span>` : '<span class="chip paid">ملتزم ديما</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+    body = `<div class="card tablecard"><div class="mlist">${j.members.map((m, i) => { const lc = lateCount(j, m.id);
+      return `<div><span class="av">${esc(m.name.charAt(0))}</span><div><b>${esc(m.name)}</b><div class="small muted num">دوره ${i + 1} · ${fmt(dueDate(j, i))}${m.phone ? ` · <span class="ltr">0${esc(m.phone)}</span>` : ''}</div></div>${lc ? `<span class="chip ${lc > 1 ? 'overdue' : 'late'}">تأخر ${lc === 1 ? 'مرة' : lc + ' مرات'}</span>` : '<span class="chip paid">ملتزم ديما</span>'}</div>`; }).join('')}</div></div>`;
   }
   return `<section class="band"><div class="wrap">
     <div class="dhead"><button class="btn back" data-act="nav" data-v="list" aria-label="رجوع">${ICON.back}</button><h1>${esc(j.name)}</h1>
-    <button class="btn sm" data-act="edit">${ICON.edit}تعديل</button><button class="btn sm danger" data-act="del" aria-label="امسح">${ICON.trash}</button></div>
+    <button class="btn sm" data-act="edit" aria-label="تعديل">${ICON.edit}<span class="lbl">تعديل</span></button><button class="btn sm danger" data-act="del" aria-label="امسح">${ICON.trash}</button></div>
     <div class="card sum">${ring(j.members.map(m => m.name), j.current, {pot: money(pot(j))})}${facts}</div>
     <div class="tabs" role="tablist">${[['round', 'الدفع'], ['schedule', 'الجدول'], ['members', 'الأعضاء']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" data-act="tab" data-t="${k}">${t}</button>`).join('')}</div>
     ${body}</div></section>`;
@@ -481,7 +518,7 @@ function backupView() {
   <div class="card" style="margin-bottom:16px"><h3>خوذ نسخة</h3><p class="small muted">النسخة فيها الجمعيات الكل وكود التفعيل.</p>
     <div class="tools"><button class="btn primary" data-act="export">${ICON.save}دير نسخة</button></div><div id="exp"></div></div>
   <div class="card"><h3>رجّع نسخة</h3><p class="small muted">اختار ملف النسخة ولا الصق اللي فيه. لو رجّعتها تتبدّل الجمعيات اللي عندك توّا.</p>
-    <label><span>ملف النسخة</span><input type="file" id="imp-file" accept=".json,application/json,text/plain"></label>
+    <label><span>ملف النسخة</span><span class="filepick"><input type="file" id="imp-file" accept=".json,application/json,text/plain"><span class="btn sm">${ICON.save}اختار ملف</span><span class="small muted" id="imp-name">ما اخترتش ملف لتوّا</span></span></label>
     <label><span>ولا الصق النص</span><textarea id="imp-text" rows="4"></textarea></label>
     <button class="btn" data-act="import">رجّع النسخة</button></div></div></section>`;
 }
@@ -550,7 +587,7 @@ document.addEventListener('input', e => {
   if (t.dataset.f) { view.draft[t.dataset.f] = t.value; if (t.dataset.f === 'amount' && $('#total-v')) $('#total-v').textContent = money((+t.value || 0) * view.draft.members.length); }
   if (t.dataset.m != null) view.draft.members[+t.dataset.m][t.dataset.k] = t.value;
 });
-document.addEventListener('change', e => { if (view.name === 'form' && e.target.dataset.f) view.draft[e.target.dataset.f] = e.target.value; });
+document.addEventListener('change', e => { if (e.target.id === 'imp-file') { const f = e.target.files[0]; $('#imp-name').textContent = f ? f.name : 'ما اخترتش ملف لتوّا'; } if (view.name === 'form' && e.target.dataset.f) view.draft[e.target.dataset.f] = e.target.value; });
 document.addEventListener('submit', e => { if (e.target.id === 'jform') { e.preventDefault(); submitForm(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
